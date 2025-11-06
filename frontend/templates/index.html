@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Tracker</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="outmost-container">
+        <!-- Top Header with Add Button -->
+        <div class="dashboard-header">
+            <div class="header-content">
+                <div class="header-title-section">
+                    <img src="/static/images/logo.png" alt="Logo" class="header-logo">
+                    <h1>Action Tracker</h1>
+                </div>
+                <button class="btn btn-primary" onclick="showNewItemModal()">+ Add New Action Item</button>
+            </div>
+        </div>
+
+        <!-- Summary Counters Section -->
+        <div class="summary-section">
+            <div class="summary-container">
+                <!-- Section Summary -->
+                <div class="summary-group">
+                    <h3>Section Summary</h3>
+                    <div class="summary-cards" id="sectionSummaryCards">
+                        <!-- Section cards will be populated here -->
+                    </div>
+                </div>
+
+                <!-- RAG Status Summary -->
+                <div class="summary-group">
+                    <h3>RAG Status Summary</h3>
+                    <div class="summary-cards">
+                        <div class="summary-card rag-red" id="redSummary">
+                            <div class="summary-icon">🔴</div>
+                            <div class="summary-content">
+                                <div class="summary-number" id="redCount">0</div>
+                                <div class="summary-label">Red</div>
+                            </div>
+                        </div>
+                        <div class="summary-card rag-amber" id="amberSummary">
+                            <div class="summary-icon">🟧</div>
+                            <div class="summary-content">
+                                <div class="summary-number" id="amberCount">0</div>
+                                <div class="summary-label">Amber</div>
+                            </div>
+                        </div>
+                        <div class="summary-card rag-green" id="greenSummary">
+                            <div class="summary-icon">✅</div>
+                            <div class="summary-content">
+                                <div class="summary-number" id="greenCount">0</div>
+                                <div class="summary-label">Green</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items by Shirt Size -->
+                <div class="summary-group">
+                    <h3>Items by Weightage</h3>
+                    <div class="summary-cards">
+                        <div class="summary-card size-card size-s" id="sizeS">
+                            <div class="summary-content">
+                                <div class="summary-number" id="redSCount">0</div>
+                                <div class="summary-label">S</div>
+                            </div>
+                        </div>
+                        <div class="summary-card size-card size-m" id="sizeM">
+                            <div class="summary-content">
+                                <div class="summary-number" id="redMCount">0</div>
+                                <div class="summary-label">M</div>
+                            </div>
+                        </div>
+                        <div class="summary-card size-card size-l" id="sizeL">
+                            <div class="summary-content">
+                                <div class="summary-number" id="redLCount">0</div>
+                                <div class="summary-label">L</div>
+                            </div>
+                        </div>
+                        <div class="summary-card size-card size-xl" id="sizeXL">
+                            <div class="summary-content">
+                                <div class="summary-number" id="redXLCount">0</div>
+                                <div class="summary-label">XL</div>
+                            </div>
+                        </div>
+                        <div class="summary-card size-card size-xxl" id="sizeXXL">
+                            <div class="summary-content">
+                                <div class="summary-number" id="redXXLCount">0</div>
+                                <div class="summary-label">XXL</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Filters Section -->
+        <div class="filters-section">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="searchInput">Search:</label>
+                    <input type="text" id="searchInput" placeholder="Search title & description..."
+                        oninput="applyFilters()">
+                </div>
+                <div class="filter-group">
+                    <label for="sectionFilter">Section:</label>
+                    <select id="sectionFilter" onchange="applyFilters()">
+                        <option value="">All Sections</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="responsibleFilter">Responsible:</label>
+                    <select id="responsibleFilter" onchange="applyFilters()">
+                        <option value="">All People</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="statusFilter">Status:</label>
+                    <select id="statusFilter" onchange="applyFilters()">
+                        <option value="">All Statuses</option>
+                        <option value="Open">Open</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="ragFilter">RAG Status:</label>
+                    <select id="ragFilter" onchange="applyFilters()">
+                        <option value="">All RAG</option>
+                        <option value="Red">Red</option>
+                        <option value="Amber">Amber</option>
+                        <option value="Green">Green</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="shirtSizeFilter">Weightage:</label>
+                    <select id="shirtSizeFilter" onchange="applyFilters()">
+                        <option value="">All Sizes</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="dueDateFilter">Due Date:</label>
+                    <select id="dueDateFilter" onchange="applyFilters()">
+                        <option value="">All Dates</option>
+                        <option value="overdue">Overdue</option>
+                        <option value="this_week">This Week</option>
+                        <option value="next_week">Next Week</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+                <div class="filter-group custom-date-range hidden" id="customDateRange">
+                    <label for="startDate">From:</label>
+                    <input type="date" id="startDate" onchange="applyFilters()">
+                    <label for="endDate">To:</label>
+                    <input type="date" id="endDate" onchange="applyFilters()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="dashboard-main">
+            <!-- Left Pane: Prioritized Action Items -->
+            <div class="left-pane">
+                <div class="pane-header">
+                    <h3>Action Items</h3>
+                    <div class="priority-info">
+                        <span class="priority-label">Prioritized by: RAG → Size → Due Date</span>
+                    </div>
+                </div>
+                <div class="action-items-list" id="actionItemsList">
+                    <!-- Action items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Right Pane: Comments Section -->
+            <div class="right-pane">
+                <div class="pane-header">
+                    <h3 id="selectedItemTitle">Select an item to view comments</h3>
+                    <div class="item-actions" id="itemActions" style="display: none;">
+                        <button class="btn btn-sm btn-secondary" onclick="editSelectedItem()">Edit</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteSelectedItem()">Delete</button>
+                    </div>
+                </div>
+
+                <!-- Selected Item Details -->
+                <div class="selected-item-details" id="selectedItemDetails" style="display: none;">
+                    <!-- Item details will be shown here -->
+                </div>
+
+                <!-- Add Comment Form -->
+                <div class="add-comment-form" id="addCommentForm" style="display: none;">
+                    <div class="form-row">
+                        <!-- Left side: Your Name -->
+                        <div class="form-group">
+                            <label>Your Name:</label>
+                            <div class="author-selector" id="commentAuthorSelector">
+                                <!-- Will be populated with people -->
+                            </div>
+                            <input type="hidden" id="selectedCommentAuthor">
+                        </div>
+
+                        <!-- Right side: Add Comment button -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" onclick="addComment()">Add Comment</button>
+                        </div>
+                    </div>
+
+                    <!-- Full-width Comment Box -->
+                    <div class="form-group" style="margin-top: 10px;">
+                        <label for="newCommentContent">Add Comment:</label>
+                        <textarea id="newCommentContent" rows="3" placeholder="Enter your comment..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="comments-container" id="commentsContainer">
+                    <div class="no-selection">
+                        <div class="no-selection-icon">💬</div>
+                        <p>Select an action item from the left to view and manage comments</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- New Item Modal -->
+        <div id="newItemModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Add New Action Item</h2>
+                    <button type="button" class="close-btn" onclick="closeNewItemModal()">&times;</button>
+                </div>
+                <form id="newItemForm">
+                    <div class="form-group">
+                        <label for="newSection">Section *</label>
+                        <select id="newSection" required>
+                            <option value="">Select Section</option>
+                            <!-- Will be populated with existing sections -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="newTitle">Action Item *</label>
+                        <input type="text" id="newTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newDescription">Description</label>
+                        <textarea id="newDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="newDueDate">Due Date</label>
+                        <input type="date" id="newDueDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="newResponsible">Responsible</label>
+                        <div class="checkbox-group" id="newResponsible">
+                            <!-- Will be populated with checkboxes -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="newStatus">Status</label>
+                        <select id="newStatus">
+                            <option value="Open">Open</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="newShirtSize">Weightage</label>
+                        <select id="newShirtSize">
+                            <option value="S">S</option>
+                            <option value="M" selected>M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="newRagStatus">RAG Status</label>
+                        <select id="newRagStatus">
+                            <option value="Green" selected>Green</option>
+                            <option value="Amber">Amber</option>
+                            <option value="Red">Red</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" onclick="closeNewItemModal()" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Action Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Item Modal -->
+        <div id="editItemModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Edit Action Item</h2>
+                    <button type="button" class="close-btn" onclick="closeEditItemModal()">&times;</button>
+                </div>
+                <form id="editItemForm">
+                    <div class="form-group">
+                        <label for="editSection">Section *</label>
+                        <select id="editSection" required>
+                            <option value="">Select Section</option>
+                            <!-- Will be populated with existing sections -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTitle">Action Item *</label>
+                        <input type="text" id="editTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDescription">Description</label>
+                        <textarea id="editDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDueDate">Due Date</label>
+                        <input type="date" id="editDueDate">
+                        <input type="hidden" id="originalDueDate">
+                    </div>
+                    <div id="dueDateChangeSection" class="form-group hidden">
+                        <label for="dueDateChangedBy">Changed By *</label>
+                        <select id="dueDateChangedBy">
+                            <option value="">Select Person</option>
+                        </select>
+                        <label for="dueDateChangeReason" style="margin-top: 10px;">Reason for Due Date Change *</label>
+                        <textarea id="dueDateChangeReason" rows="3" placeholder="Please explain why the due date is being changed..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editResponsible">Responsible</label>
+                        <div class="checkbox-group" id="editResponsible">
+                            <!-- Will be populated with checkboxes -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStatus">Status</label>
+                        <select id="editStatus">
+                            <option value="Open">Open</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editShirtSize">Weightage</label>
+                        <select id="editShirtSize">
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editRagStatus">RAG Status</label>
+                        <select id="editRagStatus">
+                            <option value="Green">Green</option>
+                            <option value="Amber">Amber</option>
+                            <option value="Red">Red</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" onclick="closeEditItemModal()" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Action Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Due Date History Tooltip -->
+        <div id="dueDateTooltip" class="due-date-tooltip hidden">
+            <div class="tooltip-header">Due Date Change History</div>
+            <div id="dueDateTooltipContent" class="tooltip-content">
+                <!-- History will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
